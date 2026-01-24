@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Investment News AI</title>
+</head>
+<body>
+  <h1>投資ニュースAI</h1>
+
+  <textarea id="news" rows="10" cols="60"
+    placeholder="ここに投資ニュースを貼り付けてください"></textarea>
+  <br><br>
+
+  <button onclick="sendNews()">解説する</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    async function sendNews() {
+      const newsText = document.getElementById("news").value;
+
+      const res = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newsText })
+      });
+
+      const data = await res.json();
+      document.getElementById("result").textContent =
+        data.result || "エラーが発生しました";
+    }
+  </script>
+</body>
+</html>
