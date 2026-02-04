@@ -1,0 +1,24 @@
+<div class="card">
+  <h2>AIに質問する</h2>
+  <input id="question" placeholder="例：今後の株式市場は？">
+  <button onclick="askAI()">送信</button>
+  <p id="answer"></p>
+</div>
+
+<script>
+  function askAI() {
+    const q = document.getElementById("question").value;
+    const a = document.getElementById("answer");
+
+    if (!q) {
+      a.textContent = "質問を入力してください";
+      return;
+    }
+
+    a.textContent = "AI分析中…";
+
+    setTimeout(() => {
+      a.textContent = "これはデモAIです。『" + q + "』について今後分析機能を追加します。";
+    }, 1000);
+  }
+</script>
